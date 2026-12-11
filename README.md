@@ -65,3 +65,7 @@ If the filter could start with `-`, put it after `--`.
 pip install pytest
 python -m pytest -q tests      # offline: no network, no credentials
 ```
+## Contributors
+
+- mirkomaffioli
+- Claude (Anthropic)
