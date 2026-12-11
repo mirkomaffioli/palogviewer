@@ -20,9 +20,25 @@ pip install -r requirements.txt
 | Variable | Meaning |
 | --- | --- |
 | `SCM_CLIENT_ID`, `SCM_CLIENT_SECRET`, `SCM_TSG_ID` | SCM service account |
-| `SCM_LOG_HOST` | regional host, `<name>.api.prismaaccess.com` (or `--host`) |
+| `SCM_LOG_HOST` | regional host, `<name>.api.prismaaccess.com` (or `--host`), see [below](#finding-scm_log_host) |
 | `SSL_CERT_FILE` | internal CA bundle, if the company proxy re-signs TLS (`REQUESTS_CA_BUNDLE` takes precedence) |
 | `SCM_IF_FOLDER`, `SCM_IF_MAP` | optional defaults for `--if-folder` / `--if-map` |
+
+### Finding `SCM_LOG_HOST`
+
+Read it from the requests that the Strata Cloud Manager web interface sends:
+
+1. Sign in to Strata Cloud Manager and open the Log Viewer.
+2. Open the browser developer tools (F12, or Cmd+Option+I on macOS) and select the **Network** tab.
+3. Run a search on the firewall traffic logs.
+4. Filter the requests by `logviewer` and select the one whose path is
+   `/api/sase/v3.0/resource/query/logviewer/firewall_traffic`.
+5. Copy only the host name from its URL, without `https://` and without the path.
+
+```bash
+export SCM_LOG_HOST=pa-us01.api.prismaaccess.com     # example: use your own host
+# Windows PowerShell: $env:SCM_LOG_HOST = "pa-us01.api.prismaaccess.com"
+```
 
 ## Usage
 
